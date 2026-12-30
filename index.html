@@ -1,0 +1,43 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>除夜の鐘と大鈴</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101b1b;color:#fff2d5;font:16px system-ui;text-align:center}
+main{width:min(100%,1120px);margin:auto;padding:0 4vw}
+header,nav,footer,label{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{height:88px;border-bottom:1px solid #47534b}
+h1,h2,output{font-family:Georgia,"Yu Mincho",serif;font-weight:400;letter-spacing:.1em}
+h1{font-size:clamp(18px,3vw,30px)}
+h2{font-size:32px;margin:18px}
+article{display:grid;grid-template-columns:59% 1fr;gap:5%;align-items:center;margin:4vh 0}
+button,input,select{font:inherit;color:inherit;accent-color:#e2b96f;cursor:pointer;touch-action:manipulation}
+button,select,input[type=number]{border:1px solid #69746a;background:#192928;padding:11px;border-radius:6px}
+button:hover,button[aria-pressed=true]{color:#ffcf80;border-color:#dcb675}
+nav button{flex:1}
+#stage{padding:0;position:relative;overflow:hidden;background:center/cover url(kane-garden.png);width:100%;aspect-ratio:600/503;display:block}
+canvas{width:100%;display:block}
+output{position:absolute;bottom:4%;right:5%;font-size:clamp(48px,8vw,110px);text-shadow:0 2px 12px black}
+label{margin:16px 0}
+input{width:52%}
+#play,#run{width:100%;background:#ebc17d;color:#182322;font-weight:600;padding:15px}
+#settings{width:100%;margin-top:12px}
+dialog{background:#142625;color:inherit;border:1px solid #bea477;border-radius:9px;width:min(390px,94%)}
+dialog::backdrop{background:#0009}
+footer{border-top:1px solid #47534b;padding:18px 0;color:#c5c7b6;font-size:14px}
+a{color:#e4be81}
+#tip{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#030c0c;padding:10px;width:max-content;max-width:95%;pointer-events:none}
+#tip:empty{display:none}
+@media(max-width:760px){article{display:block;margin:12px auto;max-width:490px}header{height:62px}h2{display:none}nav{margin:10px 0}label{margin:9px 0}select{max-width:100px}footer{flex-wrap:wrap}}
+</style>
+<main><header><h1></h1><div>Language <select id="lang"><option value="ja">日本語</option><option value="en">English</option><option value="zh">简体中文</option><option value="ko">한국어</option></select></div></header>
+<article><button id="stage"><canvas width="1200" height="1006"></canvas><output></output></button>
+<section><nav><button id="kane"></button><button id="suzu"></button></nav><h2></h2>
+<button id="play"></button>
+<label><span></span><input id="force" type="range" value="60"></label>
+<label><span></span><input id="variation" type="range" value="80"></label>
+<label><span></span><input id="level" type="range" value="52"></label>
+<button id="settings"></button></section></article>
+<footer><span id="guide"></span><a href="https://baronpotato.booth.pm/items/9566803">BOOTH · Mac / Windows</a></footer>
+<dialog><form method="dialog"><button style="float:right" aria-label="Close">×</button></form><h3></h3><label><span></span><input id="fast" type="checkbox" checked></label><label><span></span><input id="seconds" type="number" min="1.284" max="3600" step="any" value="108" disabled required></label><button id="run"></button></dialog>
+<div id="tip"></div><div role="alert"></div></main>
+<script type="module" src="main.js"></script></html>
